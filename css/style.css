@@ -54,7 +54,7 @@ header.top .btn{padding:11px 18px}
 @media (max-width:720px){.hero .wrap{grid-template-columns:1fr;gap:20px}.hero-logo{width:132px}}
 .hero h1{font-family:var(--f-display);font-weight:500;text-transform:uppercase;letter-spacing:.14em;font-size:clamp(40px,8vw,92px);line-height:.98}
 .hero h1 small{display:block;font-size:.3em;letter-spacing:.5em;color:var(--brass);margin-top:14px}
-.hero .tag{font-family:var(--f-serif);font-style:italic;font-size:clamp(20px,2.4vw,26px);color:var(--paper);max-width:30ch}
+.hero .tag{font-family:"Montserrat",var(--f-body);font-weight:300;font-style:normal;font-size:clamp(17px,1.9vw,22px);letter-spacing:.02em;line-height:1.5;color:color-mix(in srgb,var(--paper) 88%,transparent);max-width:34ch}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
 .facts{display:flex;flex-wrap:wrap;gap:10px 28px;color:var(--muted);font-size:14px;margin-top:10px}
 .facts b{color:var(--paper);font-weight:600}
