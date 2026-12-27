@@ -18,12 +18,18 @@ function renderPage() {
   if (s.name) { document.title = s.name + " | Barbershop in Sale"; $("#footName").textContent = s.name; }
   $("#rating").replaceChildren(el("span", { class: "stars", "aria-hidden": "true" }, "★★★★★"), " ", el("b", {}, Number(s.rating || 5).toFixed(1)), ` from ${s.review_count || 0} Google reviews`);
 
-  // services price board
+  // services: a card per service, grouped by category
+  const clock = () => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true"); s.innerHTML = '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'; return s; };
+  const tick = () => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true"); s.innerHTML = '<path d="M20 6 9 17l-5-5"/>'; return s; };
   const cats = [...new Set(D.services.map(x => x.category || "Other"))];
-  $("#board").replaceChildren(...cats.map(c => el("div", { class: "cat" }, el("h3", {}, c),
-    ...D.services.filter(x => (x.category || "Other") === c).map(x => el("div", { class: "row" },
-      el("span", { class: "nm" }, x.name), el("span", { class: "lead" }), el("span", { class: "pr" }, gbp(x.price)),
-      el("div", { class: "ds" }, el("span", {}, x.description || ""), el("span", {}, x.duration + " min · ", el("button", { onclick: () => openBooking({ service: x.id }) }, "Book"))))))));
+  $("#board").replaceChildren(...cats.map(c => el("div", { class: "cat svc2-cat" },
+    el("h3", { class: "svc2-cat-title" }, el("span", {}, c), el("span", { class: "svc2-rule", "aria-hidden": "true" })),
+    el("div", { class: "svc2-grid" }, ...D.services.filter(x => (x.category || "Other") === c).map(x => el("article", { class: "svc2-card" },
+      el("div", { class: "svc2-top" }, el("h4", { class: "svc2-name" }, x.name), el("span", { class: "svc2-price" }, gbp(x.price))),
+      x.description ? el("p", { class: "svc2-desc" }, x.description) : null,
+      el("div", { class: "svc2-foot" },
+        el("span", { class: "svc2-time" }, clock(), x.duration + " min"),
+        el("button", { class: "svc2-book", onclick: () => openBooking({ service: x.id }), "aria-label": "Book " + x.name }, tick(), "Book"))))))));
   if (!D.services.length) $("#board").replaceChildren(el("p", { class: "loading-veil" }, "Services will appear here soon."));
 
   $("#teamGrid").replaceChildren(...D.barbers.map(b => el("article", { class: "barber" },

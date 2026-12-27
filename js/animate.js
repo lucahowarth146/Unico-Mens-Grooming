@@ -5,7 +5,7 @@
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   const targets = document.querySelectorAll(
-    ".about .wrap > *, .svc-head, #board, #team .wrap > *, #gallery .wrap > *, #reviews .wrap > *, .visit .wrap:not(.map-wrap) > *, .map-wrap"
+    ".about .wrap > *, .svc-head, .svc2-head, #board, #team .wrap > *, #gallery .wrap > *, #reviews .wrap > *, .visit .wrap:not(.map-wrap) > *, .map-wrap"
   );
   const io = new IntersectionObserver(entries => {
     for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
@@ -18,7 +18,7 @@
   // Number the items inside lists as they're loaded, so they arrive one after another.
   const number = list => {
     [...list.children].forEach((c, i) => c.style.setProperty("--i", Math.min(i, 12)));
-    list.querySelectorAll(".row").forEach((r, i) => r.style.setProperty("--i", i % 8));
+    list.querySelectorAll(".row, .svc2-card").forEach((r, i) => r.style.setProperty("--i", i % 8));
   };
   ["#board", "#teamGrid", "#gal", "#revs"].forEach(sel => {
     const list = document.querySelector(sel);
