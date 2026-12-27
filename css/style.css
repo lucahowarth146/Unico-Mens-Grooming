@@ -348,3 +348,60 @@ body.modal-open #nl-badge-frame, body[data-mode] #nl-badge-frame { display: none
 .svc2-book{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--brass);transition:color .2s}
 .svc2-book:hover{color:#dbbd7e}
 .svc2-book:focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:4px}
+
+/* ---------- services + booking panel with the time dial ---------- */
+.bk{--gut:max(16px,calc((100vw - 1160px)/2),4vw);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:clamp(40px,8vw,120px);align-items:start;padding:clamp(56px,7vw,96px) var(--gut)}
+.bk *{box-sizing:border-box;min-width:0}
+.bk fieldset{margin:0;padding:0;border:0}
+.bk-intro{color:var(--muted);margin:14px 0 0}
+#bkList h3{font:500 13px var(--f-display);text-transform:uppercase;letter-spacing:.22em;color:var(--brass);margin:40px 0 4px;padding:0;border:0}
+.bk-svc{display:grid;grid-template-columns:minmax(0,1fr) auto 3.2em;gap:0 12px;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:13px 0;cursor:pointer;color:var(--paper);font:inherit}
+.bk-svc b{font:600 17px/1.4 var(--f-body);transition:color .2s}
+.bk-svc .pr{font:400 19px/1.35 var(--f-display);color:var(--brass);text-align:right}
+.bk-svc small{font-size:15px;color:var(--muted)}
+.bk-svc .ds{display:none;grid-column:1/-1;grid-row:2;padding-top:2px}
+.bk-svc:hover b{color:var(--brass-2)}
+.bk-svc[aria-pressed=true]{border-color:var(--brass)}.bk-svc[aria-pressed=true] b{color:var(--brass-2)}.bk-svc[aria-pressed=true] .ds{display:block}
+.bk-svc:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.bk-desk{position:sticky;top:88px;outline:0}
+.bk-desk legend{font:500 13px var(--f-display);text-transform:uppercase;letter-spacing:.22em;color:var(--brass);padding:0;margin-bottom:6px}
+.bk-desk label{display:block;font-size:15px;color:var(--muted)}
+.bk-seg{display:flex;flex-wrap:wrap;gap:0 26px}
+.bk-seg button{min-height:44px;padding:0;background:none;border:0;border-bottom:1.5px solid transparent;color:var(--muted);cursor:pointer;font:500 13px var(--f-display);text-transform:uppercase;letter-spacing:.16em}
+.bk-seg button:hover{color:var(--paper)}.bk-seg button[aria-pressed=true]{color:var(--paper);border-color:var(--brass)}
+.bk-days{display:flex;gap:4px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.bk-days button{flex:0 0 54px;min-height:58px;background:none;border:0;border-radius:4px;cursor:pointer;line-height:1.25;padding:5px 0;color:var(--paper)}
+.bk-days b{display:block;font:400 20px/1.2 var(--f-display)}.bk-days small{font-size:13px;color:var(--muted)}
+.bk-days button:hover{background:var(--ink-3)}
+.bk-days button[aria-pressed=true]{background:var(--brass);color:var(--brass-ink)}.bk-days button[aria-pressed=true] small{color:var(--brass-ink)}
+.bk-days button:disabled{opacity:.3;cursor:default;background:none}
+.bk-when fieldset+fieldset{margin-top:16px}
+.bk-dial{position:relative;width:min(100%,340px,42vh);min-width:240px;margin:14px auto 6px}
+.bk-dial svg{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
+.bk-dial .base{fill:#37322c}
+.bk-dial .grab{fill:none;stroke:transparent;stroke-width:64;pointer-events:stroke;touch-action:none;cursor:grab}.bk-dial .grab:active{cursor:grabbing}
+.bk-dial .appt{fill:none;stroke:var(--brass);stroke-width:30}
+.bk-dial .full{fill:none;stroke:var(--ink);stroke-width:12}
+.bk-dial .hr{font:400 13px var(--f-body);fill:var(--muted);text-anchor:middle;dominant-baseline:central}
+.bk-dial .dot{fill:var(--ink);stroke:var(--brass);stroke-width:4;pointer-events:none}
+.bk-dial:focus-visible{outline:2px solid var(--brass);outline-offset:10px}
+.bk-mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}
+.bk-mid b{font:400 50px/1 var(--f-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}.bk-mid span{font-size:15px;color:var(--muted);margin-top:4px}
+.bk-step{display:flex;justify-content:center;align-items:center;gap:24px}
+.bk-step select{appearance:none;-webkit-appearance:none;background:var(--ink-2);color:var(--paper);border:1px solid var(--line);border-radius:4px;min-height:44px;padding:0 20px;font:400 17px var(--f-display);cursor:pointer;text-align-last:center}
+.bk-step option{background:var(--ink-2);color:var(--paper)}
+.bk-txt{display:inline-flex;align-items:center;min-height:44px;background:none;border:0;padding:0;color:var(--paper);font:500 13px var(--f-display);text-transform:uppercase;letter-spacing:.16em;text-decoration:underline;text-decoration-color:var(--brass);text-underline-offset:5px;cursor:pointer}
+.bk-txt:hover{color:var(--brass)}.bk-txt:disabled{opacity:.3;cursor:default}
+.bk-sum{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:24px}
+.bk-sum b{display:block;font:600 17px/1.4 var(--f-body)}.bk-sum span{color:var(--muted);font-size:15px;line-height:1.35;display:block}
+.bk-note{font-size:15px;color:var(--muted);line-height:1.5;margin:0}
+.bk-note a{color:var(--brass)}
+#bkWNote{margin-top:14px}#bkWNote:empty{display:none}
+.bk-who{display:grid;gap:18px}.bk-who h3,.bk-done h3{font:500 28px var(--f-serif);margin:0}
+.bk-who input,.bk-who textarea{width:100%;min-height:46px;background:var(--ink-2);color:var(--paper);border:1px solid var(--line);border-radius:4px;padding:11px 14px;margin-top:6px;display:block;font:inherit;font-size:16px;resize:vertical}
+.bk-who input:focus,.bk-who textarea:focus{outline:0;border-color:var(--brass)}
+.bk-err{color:var(--warn);font-size:16px;margin:0}
+.bk-who .bk-txt,.bk-done .bk-txt{justify-self:start}
+.bk-done{display:grid;gap:16px;justify-items:start;outline:0}.bk-done svg{width:64px;display:block}
+@media(max-width:960px){.bk{grid-template-columns:minmax(0,1fr);gap:64px}.bk-desk{position:static!important;width:100%;max-width:480px;margin-inline:auto}.bk-dial{width:min(100%,330px)}}
+@media(min-width:961px) and (max-height:780px){.bk-dial{width:max(230px,36vh);min-width:0;margin-top:6px}.bk-sum{margin-top:12px}.bk-when fieldset+fieldset{margin-top:6px}.bk-mid b{font-size:38px}}

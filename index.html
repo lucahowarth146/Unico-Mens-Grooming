@@ -59,14 +59,39 @@
     </div>
   </section>
 
-  <section id="services" class="svc2">
-    <div class="wrap">
-      <div class="svc2-head">
-        <span class="eyebrow">What we do</span>
-        <h2 class="svc2-title">Our Services</h2>
-        <p class="svc2-lede">From classic cuts to modern fades, every service is delivered with precision and care.</p>
+  <section id="services" class="bk">
+    <div class="bk-menu">
+      <span class="eyebrow">What we do</span>
+      <h2 class="h2" style="margin-top:14px">Our <em>services</em></h2>
+      <p class="bk-intro">Pick a service, then choose your barber, day and time.</p>
+      <div id="bkList"><p class="bk-note">Loading services…</p></div>
+    </div>
+    <div class="bk-desk" id="bkDesk" tabindex="-1" aria-label="Book your appointment" role="region">
+      <div class="bk-when" id="bkWhen">
+        <fieldset><legend>Barber</legend><div class="bk-seg" id="bkSeg"></div></fieldset>
+        <fieldset><legend id="bkMon">Day</legend><div class="bk-days" id="bkDays"></div></fieldset>
+        <div class="bk-dial" id="bkDial" role="slider" tabindex="0" aria-label="Appointment time" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0">
+          <svg viewBox="-160 -160 320 320" aria-hidden="true"><defs><clipPath id="bkRingclip"><path d="M-81.8 -94.5A125 125 0 0 1 94.5 81.8L87.4 74.7A115 115 0 0 0 -74.7 -87.4Z"/><path d="M81.8 94.5A125 125 0 0 1 -94.5 -81.8L-87.4 -74.7A115 115 0 0 0 74.7 87.4Z"/></clipPath></defs><g class="base"><path d="M-81.8 -94.5A125 125 0 0 1 94.5 81.8L87.4 74.7A115 115 0 0 0 -74.7 -87.4Z"/><path d="M81.8 94.5A125 125 0 0 1 -94.5 -81.8L-87.4 -74.7A115 115 0 0 0 74.7 87.4Z"/></g><g id="bkTicks"></g><g clip-path="url(#bkRingclip)"><path class="appt" id="bkAppt"/></g><circle class="dot" id="bkDot" r="10"/><circle class="grab" id="bkGrab" r="120"/></svg>
+          <div class="bk-mid"><b id="bkMT"></b><span id="bkMS"></span></div>
+        </div>
+        <div class="bk-step"><button class="bk-txt" type="button" id="bkLess">Earlier</button><select id="bkTime" aria-label="Start time"></select><button class="bk-txt" type="button" id="bkMore">Later</button></div>
+        <div class="bk-sum"><div><b id="bkSN"></b><span id="bkSD"></span></div><button class="btn" type="button" id="bkNext">Continue</button></div>
+        <p class="bk-note" id="bkWNote" role="status"></p>
       </div>
-      <div id="board"><p class="loading-veil">Loading services…</p></div>
+      <form class="bk-who" id="bkWho" hidden novalidate>
+        <h3>Your details</h3><p class="bk-note" id="bkRecap"></p>
+        <label for="bkName">Full name<input id="bkName" autocomplete="name"></label>
+        <label for="bkEmail">Email<input id="bkEmail" type="email" autocomplete="email"></label>
+        <label for="bkPhone">Mobile number<input id="bkPhone" type="tel" autocomplete="tel"></label>
+        <label for="bkNotes">Notes for your barber (optional)<textarea id="bkNotes" rows="1"></textarea></label>
+        <p class="bk-err" id="bkErr" role="alert" hidden></p>
+        <button class="btn" id="bkSend">Confirm booking</button><button class="bk-txt" type="button" id="bkBack">Back</button>
+        <p class="bk-note">We’ll email you when the shop accepts. Your details are only used for this booking. <a href="privacy.html">Privacy notice</a></p>
+      </form>
+      <div class="bk-done" id="bkDone" hidden tabindex="-1">
+        <svg viewBox="-136 -136 272 272" fill="#c5a572" aria-hidden="true"><path d="M-81 -109.3A136 136 0 0 1 109.3 81L67.5 39.2A78 78 0 0 0 -39.2 -67.5Z"/><path d="M81 109.3A136 136 0 0 1 -109.3 -81L-67.5 -39.2A78 78 0 0 0 39.2 67.5Z"/></svg>
+        <h3 id="bkDH">Booking request sent</h3><p id="bkDP"></p><p class="bk-note" id="bkDE"></p><button class="bk-txt" type="button" id="bkAgain">Make another booking</button>
+      </div>
     </div>
   </section>
 

@@ -1,6 +1,7 @@
 import { sb, $, el, toast, gbp, sharp, sharpAttrs, shopNow, addDays, dayOfWeek, hoursFor, prettyDate, fmtTime, hhmm, DAY_NAMES, MONTHS,
   fetchBusy, freeBarbers, availableTimes, loadPublic, notify, uuid } from "./lib.js";
 import { BOOKING_DAYS_AHEAD } from "./config.js";
+import { setData as setDialData, bookWith } from "./booking-dial.js";
 
 let D = { settings: {}, services: [], barbers: [], photos: [], reviews: [] };
 const googleReviewsUrl = () => D.settings.google_reviews_url || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((D.settings.name || "Unico Men's Grooming") + " " + (D.settings.address || "Sale"))}`;
@@ -18,19 +19,6 @@ function renderPage() {
   if (s.name) { document.title = s.name + " | Barbershop in Sale"; $("#footName").textContent = s.name; }
   $("#rating").replaceChildren(el("span", { class: "stars", "aria-hidden": "true" }, "★★★★★"), " ", el("b", {}, Number(s.rating || 5).toFixed(1)), ` from ${s.review_count || 0} Google reviews`);
 
-  // services: a card per service, grouped by category
-  const clock = () => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true"); s.innerHTML = '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'; return s; };
-  const tick = () => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true"); s.innerHTML = '<path d="M20 6 9 17l-5-5"/>'; return s; };
-  const cats = [...new Set(D.services.map(x => x.category || "Other"))];
-  $("#board").replaceChildren(...cats.map(c => el("div", { class: "cat svc2-cat" },
-    el("h3", { class: "svc2-cat-title" }, el("span", {}, c), el("span", { class: "svc2-rule", "aria-hidden": "true" })),
-    el("div", { class: "svc2-grid" }, ...D.services.filter(x => (x.category || "Other") === c).map(x => el("article", { class: "svc2-card" },
-      el("div", { class: "svc2-top" }, el("h4", { class: "svc2-name" }, x.name), el("span", { class: "svc2-price" }, gbp(x.price))),
-      x.description ? el("p", { class: "svc2-desc" }, x.description) : null,
-      el("div", { class: "svc2-foot" },
-        el("span", { class: "svc2-time" }, clock(), x.duration + " min"),
-        el("button", { class: "svc2-book", onclick: () => openBooking({ service: x.id }), "aria-label": "Book " + x.name }, tick(), "Book"))))))));
-  if (!D.services.length) $("#board").replaceChildren(el("p", { class: "loading-veil" }, "Services will appear here soon."));
 
   $("#teamGrid").replaceChildren(...D.barbers.map(b => el("article", { class: "barber" },
     b.photo ? el("img", { ...sharpAttrs(b.photo, 600), sizes: "(max-width: 720px) 100vw, 560px", alt: "Barber " + b.name, loading: "lazy", onerror: e => e.target.remove() }) : null,
@@ -83,7 +71,8 @@ const STEPS = ["service", "barber", "time", "details", "review"];
 const st = { step: "service", service: null, barber: "any", date: null, time: null, name: "", phone: "", email: "", notes: "", error: "", saving: false, busy: {}, busyOk: true, loading: false, done: null };
 const svc = () => D.services.find(x => x.id === st.service);
 
-function openBooking({ service, barber }) {
+function openBooking({ service, barber } = {}) { bookWith({ service, barber }); }
+function openOldSheet({ service, barber }) {
   Object.assign(st, { step: service ? "barber" : "service", service: service || null, barber: barber || "any", date: null, time: null, error: "", saving: false, done: null });
   $("#sheet").hidden = false; document.body.style.overflow = "hidden"; document.body.classList.add("modal-open"); render(); $("#closeSheet").focus();
 }
@@ -238,4 +227,5 @@ async function confirm() {
   D.reviews = rv.error ? [] : rv.data || [];
   if (D.error) toast("Some details didn't load. Refresh the page to try again.", "err");
   renderPage();
+  setDialData(D, !D.error && D.services.length > 0);
 })();

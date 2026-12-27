@@ -5,7 +5,7 @@
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   const targets = document.querySelectorAll(
-    ".about .wrap > *, .svc-head, .svc2-head, #board, #team .wrap > *, #gallery .wrap > *, #reviews .wrap > *, .visit .wrap:not(.map-wrap) > *, .map-wrap"
+    ".about .wrap > *, .bk-menu, #team .wrap > *, #gallery .wrap > *, #reviews .wrap > *, .visit .wrap:not(.map-wrap) > *, .map-wrap"
   );
   const io = new IntersectionObserver(entries => {
     for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
